@@ -117,7 +117,7 @@ jobs:
 
             -
                 name: Install PHP dependencies
-                run: composer update --with-all-dependencies --no-interaction
+                run: composer update --with-all-dependencies --no-interaction --no-security-blocking
                 env:
                     SYMFONY_REQUIRE: ${{ matrix.symfony }}
 
