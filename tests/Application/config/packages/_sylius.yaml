@@ -1,5 +1,18 @@
 imports:
-    - { resource: "@SyliusCoreBundle/Resources/config/app/config.yml" }
+    - { resource: "@SyliusOrderBundle/Resources/config/app/config.yml" }
+    - { resource: "@SyliusPaymentBundle/Resources/config/app/config.yml" }
+    - { resource: "@SyliusProductBundle/Resources/config/app/config.yml" }
+    - { resource: "@SyliusPromotionBundle/Resources/config/app/config.yml" }
+    - { resource: "@SyliusShippingBundle/Resources/config/app/config.yml" }
+    - { resource: "@SyliusUserBundle/Resources/config/app/config.yml" }
+
+    - { resource: "@SyliusCoreBundle/Resources/config/app/parameters.yml" }
+    - { resource: "@SyliusCoreBundle/Resources/config/app/sylius.yml" }
+    - { resource: "@SyliusCoreBundle/Resources/config/app/workflow.yaml" }
+    - { resource: "@SyliusCoreBundle/Resources/config/app/fixtures.yml" }
+    - { resource: "@SyliusCoreBundle/Resources/config/app/messenger.yaml" }
+    - { resource: "@SyliusCoreBundle/Resources/config/app/doctrine_migrations.yaml" }
+    - { resource: "@SyliusPayumBundle/Resources/config/app/config.yaml" }
 
     - { resource: "@SyliusAdminBundle/Resources/config/app/config.yml" }
 
