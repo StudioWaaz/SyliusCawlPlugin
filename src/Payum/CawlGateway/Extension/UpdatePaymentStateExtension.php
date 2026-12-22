@@ -9,8 +9,7 @@ use Payum\Core\Extension\ExtensionInterface;
 use Payum\Core\Model\ModelAggregateInterface;
 use Payum\Core\Storage\IdentityInterface;
 use Payum\Core\Storage\StorageInterface;
-use SM\Factory\FactoryInterface;
-use SM\StateMachine\StateMachineInterface;
+use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\PayumBundle\Factory\GetStatusFactoryInterface;
 use Sylius\Component\Payment\Model\PaymentInterface;
 use Sylius\Component\Payment\PaymentTransitions;
@@ -31,16 +30,14 @@ final class UpdatePaymentStateExtension implements ExtensionInterface
 
     private GetStatusFactoryInterface $getStatusRequestFactory;
 
-    private FactoryInterface $stateMachineFactory;
-
     public function __construct(
-        FactoryInterface $stateMachineFactory,
+        StateMachineInterface $stateMachine,
         StorageInterface $storage,
         GetStatusFactoryInterface $getStatusRequestFactory,
     ) {
         $this->getStatusRequestFactory = $getStatusRequestFactory;
         $this->storage = $storage;
-        $this->stateMachineFactory = $stateMachineFactory;
+        $this->stateMachine = $stateMachine;
     }
 
     public function onPreExecute(Context $context): void
@@ -118,8 +115,9 @@ final class UpdatePaymentStateExtension implements ExtensionInterface
 
     private function updatePaymentState(PaymentInterface $payment, string $nextState): void
     {
-        $sm = $this->stateMachineFactory->get($payment, PaymentTransitions::GRAPH);
-        $transition = $sm->getTransitionToState(
+        $transition = $this->stateMachine->getTransitionToState(
+            $payment,
+            PaymentTransitions::GRAPH,
             $nextState,
         );
 
@@ -127,7 +125,9 @@ final class UpdatePaymentStateExtension implements ExtensionInterface
             return;
         }
 
-        $sm->apply(
+        $this->stateMachine->apply(
+            $payment,
+            PaymentTransitions::GRAPH,
             $transition,
         );
     }
